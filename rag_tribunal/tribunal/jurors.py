@@ -2,8 +2,8 @@ from __future__ import annotations
 import asyncio, json
 from typing import List
 from pydantic import BaseModel, Field
-from rag_verdict.adapters.providers import LLMProvider
-from rag_verdict.models import ClearanceTier, RetrievedChunk
+from rag_tribunal.adapters.providers import LLMProvider
+from rag_tribunal.models import ClearanceTier, RetrievedChunk
 
 class AdvocateBrief(BaseModel):
     role: str

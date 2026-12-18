@@ -3,12 +3,13 @@ requires = ["setuptools>=68.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "rag-verdict"
+name = "RAG-Tribunal"
 version = "1.0.0"
 description = "Global zero-trust AI gateway, multi-tenant RBAC semantic cache, and calibrated adversarial evaluation tribunal."
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "Vandana N.S.", email = "vandanans301@gmail.com" }]
 dependencies = [
     "fastapi>=0.115.0,<0.162.0",
@@ -25,7 +26,7 @@ qdrant = ["qdrant-client>=1.11.0,<1.14.0"]
 dev = ["pytest>=8.3.0,<9.0.0", "pytest-asyncio>=0.24.0,<0.26.0", "ruff>=0.6.0,<0.9.0"]
 
 [tool.setuptools.packages.find]
-include = ["rag_verdict*"]
+include = ["rag_tribunal*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

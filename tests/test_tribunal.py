@@ -1,11 +1,11 @@
 from __future__ import annotations
 import pytest
-from rag_verdict.adapters.providers import OfflineDeterministicProvider
-from rag_verdict.cache.rbac_cache import RBACSemanticCache
-from rag_verdict.models import ClearanceTier, RetrievedChunk
-from rag_verdict.tribunal.docket_ledger import VerdictDocketLedger
-from rag_verdict.tribunal.jurors import AdversarialDebatePanel
-from rag_verdict.tribunal.meta_judge import EscalationTier, PresidingFinalJudge
+from rag_tribunal.adapters.providers import OfflineDeterministicProvider
+from rag_tribunal.cache.rbac_cache import RBACSemanticCache
+from rag_tribunal.models import ClearanceTier, RetrievedChunk
+from rag_tribunal.tribunal.docket_ledger import VerdictDocketLedger
+from rag_tribunal.tribunal.jurors import AdversarialDebatePanel
+from rag_tribunal.tribunal.meta_judge import EscalationTier, PresidingFinalJudge
 
 @pytest.mark.asyncio
 async def test_fast_gate_catches_unverified_number() -> None:

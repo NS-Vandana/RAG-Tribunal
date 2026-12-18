@@ -1,6 +1,6 @@
 from __future__ import annotations
 from fastapi.testclient import TestClient
-from rag_verdict.api.sidecar import create_app
+from rag_tribunal.api.sidecar import create_app
 
 def test_sidecar_end_to_end_and_supersession() -> None:
     client = TestClient(create_app())

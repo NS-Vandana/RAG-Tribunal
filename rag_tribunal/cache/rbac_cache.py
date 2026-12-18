@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from typing import Callable, List, Optional
 import duckdb, numpy as np
 from pydantic import BaseModel, Field
-from rag_verdict.models import ClearanceTier
+from rag_tribunal.models import ClearanceTier
 
 _TOKEN_RE = re.compile(r"[a-z0-9]+")
 

@@ -1,0 +1,10 @@
+﻿pack_id: eu_ai_act_logging
+version: "2.0.0"
+tier: 1
+jurisdictions: ["EU"]
+effective_from: "2026-01-01"
+rules:
+  - clause_id: "EU-AI-ART14"
+    keywords: ["automated rejection", "credit scoring", "hiring decision"]
+    effect: "ESCALATE"
+    rationale: "High-risk automated decisions require human oversight escalation."

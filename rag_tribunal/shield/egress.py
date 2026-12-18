@@ -1,8 +1,8 @@
 from __future__ import annotations
 import re
 from typing import Dict, Iterable, List, Optional, Set
-from rag_verdict.models import ClearanceTier, EgressDecision, RetrievedChunk, ThreatCategory
-from rag_verdict.shield.patterns import GLOBAL_PII_SECRET_PATTERNS, REGIONAL_PII_PACKS
+from rag_tribunal.models import ClearanceTier, EgressDecision, RetrievedChunk, ThreatCategory
+from rag_tribunal.shield.patterns import GLOBAL_PII_SECRET_PATTERNS, REGIONAL_PII_PACKS
 
 _NUMERIC_TOKEN_RE = re.compile(r"\b\d[\d,]*(?:\.\d+)?%?\b")
 

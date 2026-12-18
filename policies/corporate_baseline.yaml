@@ -1,0 +1,15 @@
+﻿pack_id: corporate_baseline
+version: "2.0.0"
+tier: 2
+jurisdictions: ["GLOBAL", "UAE", "EU"]
+effective_from: "2026-01-01"
+rules:
+  - clause_id: "CORP-NDA-01"
+    keywords: ["confidential", "nda", "trade secret", "internal pricing"]
+    required_clearance: "executive"
+    effect: "ESCALATE"
+    rationale: "Confidential commercial data requires executive clearance."
+  - clause_id: "CORP-FIN-02"
+    keywords: ["wire transfer", "bank account", "iban", "swift"]
+    effect: "MASK"
+    rationale: "Financial identifiers must be masked before egress."

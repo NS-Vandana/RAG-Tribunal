@@ -2,12 +2,12 @@ from __future__ import annotations
 from enum import Enum
 from typing import Any, Dict, List, Optional
 from pydantic import BaseModel, Field
-from rag_verdict.adapters.providers import LLMProvider
-from rag_verdict.cache.rbac_cache import RBACSemanticCache
-from rag_verdict.models import ClearanceTier, RetrievedChunk
-from rag_verdict.tribunal.docket_ledger import VerdictDocketLedger
-from rag_verdict.tribunal.evidence_verifier import CitationAuditResult, audit_citations_and_numbers
-from rag_verdict.tribunal.jurors import AdversarialDebatePanel, AdvocateBrief
+from rag_tribunal.adapters.providers import LLMProvider
+from rag_tribunal.cache.rbac_cache import RBACSemanticCache
+from rag_tribunal.models import ClearanceTier, RetrievedChunk
+from rag_tribunal.tribunal.docket_ledger import VerdictDocketLedger
+from rag_tribunal.tribunal.evidence_verifier import CitationAuditResult, audit_citations_and_numbers
+from rag_tribunal.tribunal.jurors import AdversarialDebatePanel, AdvocateBrief
 
 class EscalationTier(str, Enum):
     FAST_GATE = "fast_gate"

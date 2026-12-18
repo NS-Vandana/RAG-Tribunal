@@ -1,6 +1,6 @@
 from __future__ import annotations
-from rag_verdict.cache.rbac_cache import RBACSemanticCache
-from rag_verdict.models import ClearanceTier
+from rag_tribunal.cache.rbac_cache import RBACSemanticCache
+from rag_tribunal.models import ClearanceTier
 
 def test_l1_exact_and_multi_tenant_acl_isolation() -> None:
     cache = RBACSemanticCache(":memory:", similarity_threshold=0.85)

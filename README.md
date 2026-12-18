@@ -1,4 +1,4 @@
-# RAG-Verdict (v1.0.0)
+# RAG-Tribunal (v1.0.0)
 
 Standalone, model-agnostic **AI governance control plane** for enterprise RAG systems — combining security guardrails, access-scoped caching, and adversarial grounding evaluation behind a single gateway.
 
@@ -13,7 +13,7 @@ Lightweight pure-Python runtime. Runs deterministically in CI or alongside any p
 
 ## Production System Boundary
 
-- **Control Plane (RAG-Verdict):** Grounding verification, safety enforcement, access-scoped caching, and audit telemetry.
+- **Control Plane (RAG-Tribunal):** Grounding verification, safety enforcement, access-scoped caching, and audit telemetry.
 - **Integration Layer:** Drop-in Python wrapper and OpenAI-compatible sidecar gateway.
 - **Upstream Pipeline:** Ingestion, chunking, embedding, and retrieval remain decoupled in your existing RAG stack.
 

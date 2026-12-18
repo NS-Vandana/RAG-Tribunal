@@ -1,10 +1,10 @@
 from __future__ import annotations
 from dataclasses import dataclass
 from typing import Awaitable, Callable, List, Optional
-from rag_verdict.cache.rbac_cache import RBACSemanticCache
-from rag_verdict.models import ClearanceTier, RetrievedChunk
-from rag_verdict.shield import ShieldSuite
-from rag_verdict.tribunal.meta_judge import EscalationTier, PresidingFinalJudge, TribunalVerdict
+from rag_tribunal.cache.rbac_cache import RBACSemanticCache
+from rag_tribunal.models import ClearanceTier, RetrievedChunk
+from rag_tribunal.shield import ShieldSuite
+from rag_tribunal.tribunal.meta_judge import EscalationTier, PresidingFinalJudge, TribunalVerdict
 
 RetrieverFn = Callable[[str, ClearanceTier], Awaitable[List[RetrievedChunk]]]
 GeneratorFn = Callable[[str, List[RetrievedChunk], Optional[str]], Awaitable[str]]

@@ -1,0 +1,14 @@
+﻿pack_id: uae_pdpl_starter
+version: "2.0.0"
+tier: 1
+jurisdictions: ["UAE", "UAE_MAINLAND", "DIFC", "ADGM"]
+effective_from: "2026-01-01"
+rules:
+  - clause_id: "UAE-PDPL-ART10"
+    keywords: ["emirates id", "passport", "health record", "biometric"]
+    effect: "DENY"
+    rationale: "Sensitive personal data under UAE PDPL requires explicit lawful basis."
+  - clause_id: "UAE-PDPL-XBORDER"
+    keywords: ["cross-border", "transfer abroad", "outside uae"]
+    effect: "ESCALATE"
+    rationale: "Cross-border transfers require adequacy or human counsel review."

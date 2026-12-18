@@ -4,10 +4,10 @@ from typing import Any, Dict, List, Optional
 import httpx
 from fastapi import APIRouter, Header, HTTPException, Response
 from pydantic import BaseModel, Field
-from rag_verdict.cache.rbac_cache import RBACSemanticCache
-from rag_verdict.models import ClearanceTier, RetrievedChunk
-from rag_verdict.shield import ShieldSuite
-from rag_verdict.tribunal.meta_judge import EscalationTier, PresidingFinalJudge
+from rag_tribunal.cache.rbac_cache import RBACSemanticCache
+from rag_tribunal.models import ClearanceTier, RetrievedChunk
+from rag_tribunal.shield import ShieldSuite
+from rag_tribunal.tribunal.meta_judge import EscalationTier, PresidingFinalJudge
 
 class ChatMessage(BaseModel):
     role: str
@@ -32,7 +32,7 @@ def build_proxy_router(shield: ShieldSuite, cache: RBACSemanticCache, tribunal: 
 
         ingress = shield.check_ingress(latest_query, clearance)
         if not ingress.allowed:
-            raise HTTPException(status_code=403, detail=f"Blocked by RAG-Verdict Ingress: {ingress.reason}")
+            raise HTTPException(status_code=403, detail=f"Blocked by RAG-Tribunal Ingress: {ingress.reason}")
 
         hit = cache.lookup(ingress.normalized_query, clearance, tenant_id=x_tenant_id)
         if hit is not None:
@@ -63,11 +63,11 @@ def build_proxy_router(shield: ShieldSuite, cache: RBACSemanticCache, tribunal: 
         raw_answer = up_json["choices"][0]["message"]["content"]
         egress = shield.check_egress(raw_answer, clearance, sanitized_ctx.clean_chunks, restricted)
         if not egress.allowed:
-            raise HTTPException(status_code=422, detail=f"Blocked by RAG-Verdict Egress: {egress.reason}")
+            raise HTTPException(status_code=422, detail=f"Blocked by RAG-Tribunal Egress: {egress.reason}")
 
         verdict = await tribunal.adjudicate(ingress.normalized_query, egress.sanitized_response, sanitized_ctx.clean_chunks, clearance, escalation_tier=req.escalation_tier)
         if not verdict.passed:
-            raise HTTPException(status_code=422, detail={"error": "Rejected by RAG-Verdict Tribunal", "veto_reason": verdict.veto_reason, "retry_prompt_patch": verdict.retry_prompt_patch, "docket_hash": verdict.docket_hash})
+            raise HTTPException(status_code=422, detail={"error": "Rejected by RAG-Tribunal Tribunal", "veto_reason": verdict.veto_reason, "retry_prompt_patch": verdict.retry_prompt_patch, "docket_hash": verdict.docket_hash})
 
         cache.put(ingress.normalized_query, egress.sanitized_response, clearance, [c.doc_id for c in sanitized_ctx.clean_chunks], tenant_id=x_tenant_id, verdict_docket_hash=verdict.docket_hash)
         response.headers["X-Verdict-Cache"] = "MISS"

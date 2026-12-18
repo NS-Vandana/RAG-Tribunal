@@ -2,7 +2,7 @@ from __future__ import annotations
 import re
 from typing import List
 from pydantic import BaseModel
-from rag_verdict.models import RetrievedChunk
+from rag_tribunal.models import RetrievedChunk
 
 class CitationAuditResult(BaseModel):
     valid_citations: List[str]
