@@ -37,7 +37,7 @@ class VerdictDocketLedger:
     @staticmethod
     def to_otel_attributes(docket_hash: str, passed: bool, final_score: float, escalation_tier: str, veto_reason: str = "") -> Dict[str, Any]:
         return {
-            "gen_ai.evaluation.name": "rag_verdict.tribunal",
+            "gen_ai.evaluation.name": "rag_tribunal.tribunal",
             "gen_ai.evaluation.score.value": final_score,
             "gen_ai.evaluation.score.label": "pass" if passed else "veto",
             "gen_ai.evaluation.explanation": veto_reason or "Verified against retrieved context.",

@@ -1,9 +1,9 @@
 from __future__ import annotations
 from typing import Iterable, List
-from rag_verdict.models import ClearanceTier, ContextSanitizationResult, EgressDecision, IngressDecision, RetrievedChunk
-from rag_verdict.shield.context_sanitizer import IndirectContextSanitizer
-from rag_verdict.shield.egress import EgressFirewall
-from rag_verdict.shield.ingress import IngressFirewall
+from rag_tribunal.models import ClearanceTier, ContextSanitizationResult, EgressDecision, IngressDecision, RetrievedChunk
+from rag_tribunal.shield.context_sanitizer import IndirectContextSanitizer
+from rag_tribunal.shield.egress import EgressFirewall
+from rag_tribunal.shield.ingress import IngressFirewall
 
 class ShieldSuite:
     def __init__(self, ingress: IngressFirewall | None = None, sanitizer: IndirectContextSanitizer | None = None, egress: EgressFirewall | None = None) -> None:

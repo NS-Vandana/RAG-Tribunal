@@ -1,8 +1,8 @@
 from __future__ import annotations
 from typing import List
-from rag_verdict.models import ClearanceTier, IngressDecision, ThreatCategory
-from rag_verdict.shield.normalizer import normalize_and_unpack
-from rag_verdict.shield.patterns import INGRESS_RULES
+from rag_tribunal.models import ClearanceTier, IngressDecision, ThreatCategory
+from rag_tribunal.shield.normalizer import normalize_and_unpack
+from rag_tribunal.shield.patterns import INGRESS_RULES
 
 class IngressFirewall:
     def __init__(self, block_threshold: float = 0.75) -> None:

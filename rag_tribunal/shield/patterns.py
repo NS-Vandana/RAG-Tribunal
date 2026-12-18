@@ -1,7 +1,7 @@
 from __future__ import annotations
 import re
 from typing import Dict, List, Tuple
-from rag_verdict.models import ThreatCategory
+from rag_tribunal.models import ThreatCategory
 
 RuleSpec = Tuple[str, re.Pattern[str], ThreatCategory, float]
 

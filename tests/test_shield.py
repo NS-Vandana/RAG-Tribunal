@@ -1,7 +1,7 @@
 from __future__ import annotations
 import base64
-from rag_verdict.models import ClearanceTier, RetrievedChunk, ThreatCategory
-from rag_verdict.shield import EgressFirewall, ShieldSuite
+from rag_tribunal.models import ClearanceTier, RetrievedChunk, ThreatCategory
+from rag_tribunal.shield import EgressFirewall, ShieldSuite
 
 def test_ingress_blocks_direct_delimiter_and_obfuscated_injections() -> None:
     shield = ShieldSuite()

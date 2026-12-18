@@ -2,14 +2,14 @@ from __future__ import annotations
 from typing import List, Optional
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
-from rag_verdict.adapters.providers import OfflineDeterministicProvider
-from rag_verdict.api.proxy import build_proxy_router
-from rag_verdict.cache.rbac_cache import RBACSemanticCache
-from rag_verdict.models import ClearanceTier, ContextSanitizationResult, EgressDecision, IngressDecision, RetrievedChunk
-from rag_verdict.shield import ShieldSuite
-from rag_verdict.tribunal.docket_ledger import VerdictDocketLedger
-from rag_verdict.tribunal.jurors import AdversarialDebatePanel
-from rag_verdict.tribunal.meta_judge import EscalationTier, PresidingFinalJudge, TribunalVerdict
+from rag_tribunal.adapters.providers import OfflineDeterministicProvider
+from rag_tribunal.api.proxy import build_proxy_router
+from rag_tribunal.cache.rbac_cache import RBACSemanticCache
+from rag_tribunal.models import ClearanceTier, ContextSanitizationResult, EgressDecision, IngressDecision, RetrievedChunk
+from rag_tribunal.shield import ShieldSuite
+from rag_tribunal.tribunal.docket_ledger import VerdictDocketLedger
+from rag_tribunal.tribunal.jurors import AdversarialDebatePanel
+from rag_tribunal.tribunal.meta_judge import EscalationTier, PresidingFinalJudge, TribunalVerdict
 
 class IngressRequest(BaseModel):
     query: str
@@ -51,7 +51,7 @@ class EvaluateAndCacheResponse(BaseModel):
     cached_id: Optional[str] = None
 
 def create_app(shield: Optional[ShieldSuite] = None, cache: Optional[RBACSemanticCache] = None, tribunal: Optional[PresidingFinalJudge] = None) -> FastAPI:
-    app = FastAPI(title="RAG-Verdict Sidecar Gateway", version="1.0.0")
+    app = FastAPI(title="RAG-Tribunal Sidecar Gateway", version="1.0.0")
     shield_inst = shield or ShieldSuite()
     cache_inst = cache or RBACSemanticCache(db_path=":memory:")
     if tribunal is None:
@@ -66,7 +66,7 @@ def create_app(shield: Optional[ShieldSuite] = None, cache: Optional[RBACSemanti
 
     @app.get("/health")
     async def health() -> dict:
-        return {"status": "ok", "service": "rag-verdict", "version": "1.0.0"}
+        return {"status": "ok", "service": "RAG-Tribunal", "version": "1.0.0"}
 
     @app.post("/v1/shield/ingress", response_model=IngressDecision)
     async def check_ingress(req: IngressRequest) -> IngressDecision:
