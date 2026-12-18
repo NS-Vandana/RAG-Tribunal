@@ -8,7 +8,8 @@ version = "1.0.0"
 description = "Global zero-trust AI gateway, multi-tenant RBAC semantic cache, and calibrated adversarial evaluation tribunal."
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "Vandana N.S.", email = "vandanans301@gmail.com" }]
 dependencies = [
     "fastapi>=0.115.0,<0.162.0",

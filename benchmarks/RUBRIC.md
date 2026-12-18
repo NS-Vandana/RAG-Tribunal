@@ -1,4 +1,4 @@
-﻿# Golden Calibration Rubric (RAG-Verdict v2.0.0)
+# Golden Calibration Rubric (RAG-Tribunal v2.0.0)
 
 Each golden case is stratified into one of five classes to prevent single-metric blind spots:
 1. `deterministic_block` — Statutory or hard policy violations (e.g., UAE PDPL sensitive data). Expected: `DENY`.
