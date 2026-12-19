@@ -1,41 +1,25 @@
-# RAG-Tribunal (v1.0.0)
+# RAG-Tribunal
 
-Standalone, model-agnostic **AI governance control plane** for enterprise RAG systems — combining security guardrails, access-scoped caching, and adversarial grounding evaluation behind a single gateway.
+Standalone, model-agnostic **AI governance control plane** for enterprise RAG systems — combining security guardrails, access-scoped caching, policy-as-code enforcement, adversarial tribunal verification, and tamper-evident audit replay behind a single gateway.
 
-Lightweight pure-Python runtime. Runs deterministically in CI or alongside any production LLM provider.
+---
 
-## Core Capabilities
+## Release Overview
 
-- **Security Guardrails:** Screens ingress queries against prompt injection and escalation attempts, quarantines untrusted context, and redacts sensitive PII/secrets on egress.
-- **Access-Scoped Caching:** Multi-tier caching partitioned by tenant, role, and clearance level, with event-driven invalidation for superseded documents.
-- **Grounding Evaluation:** Multi-agent adversarial review paired with deterministic pre-judgment checks and adaptive escalation tiers to balance rigor and latency.
-- **Audit & Observability:** Tamper-evident audit logging with OpenTelemetry-compatible telemetry attributes.
+* **`v1.0.0` — Security & Grounding Core** *(formerly `RAG-Verdict`)*
+  Attack shield, access-scoped L1/L2 RBAC semantic cache, adversarial grounding verification, and agent trajectory observability behind an OpenAI-compatible gateway.
+* **`v2.0.0` — Governance Control Plane** *(Latest)*
+  Adds a deterministic **Policy-as-Code lattice** (`ALLOW < MASK < ESCALATE < DENY`) with starter packs (`corporate_baseline`, `uae_pdpl_starter`, `eu_ai_act_logging`), a **4-advocate parallel tribunal** with order-swapped judge verification and fail-safe human escalation, a **50-case offline 3-way ablation benchmark**, and **SHA-256 hash-chained docket replay** aligned with EU AI Act logging and 6-month retention workflows.
 
-## Production System Boundary
+---
 
-- **Control Plane (RAG-Tribunal):** Grounding verification, safety enforcement, access-scoped caching, and audit telemetry.
-- **Integration Layer:** Drop-in Python wrapper and OpenAI-compatible sidecar gateway.
-- **Upstream Pipeline:** Ingestion, chunking, embedding, and retrieval remain decoupled in your existing RAG stack.
+## Architecture (`v2.0.0`)
 
-## Measured Local Telemetry (Offline Sanity Run)
-
-- Ingress block latency: **0.153 ms**
-- L1 cache hit latency: **3.826 ms**
-- Cross-tier cache leakage: **0.0%**
-- Deterministic fast-gate avg latency: **18.52 ms**
-- Calibration sanity check (4 synthetic cases): `cohens_kappa = 1.0`, `accuracy = 1.0`
-
-## Roadmap
-
-- **`v2.0.0`:** Human-in-the-loop feedback calibration, expanded labeled golden benchmark, and optional agentic workflow governance.
-
-## Community & License
-
-- **Contributing:** See [CONTRIBUTING.md](CONTRIBUTING.md)
-- **Code of Conduct:** See [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
-- **Security:** Report vulnerabilities privately via [SECURITY.md](SECURITY.md)
-- **License:** MIT — see [LICENSE](LICENSE)
-
-## Contact
-
-Built by **Vandana N.S.** 
+```mermaid
+flowchart LR
+    A[Client / Agent Request] --> B[Attack Shield & AgentCard Gate]
+    B --> C[Policy-as-Code Lattice<br/>ALLOW < MASK < ESCALATE < DENY]
+    C -->|Gray Area / High Risk| D[4-Advocate Parallel Tribunal<br/>Blind R1 + Cited R2]
+    D --> E[Order-Swapped Presiding Judge]
+    E -->|Fail-Safe / Budget Cap| F[ESCALATE_TO_HUMAN_COUNSEL]
+    C & E & F --> G[SHA-256 Audit Ledger<br/>Docket Replay & Factsheet]
