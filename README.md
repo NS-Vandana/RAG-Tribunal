@@ -35,9 +35,9 @@ flowchart LR
 
 | Mode | Accuracy | Cohen's Kappa | FP Block Rate | Avg Latency (ms) | Est. $/1k Verdicts |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| `single_judge` | 0.7 | 0.605 | 0.5 | 14.0 | .0 |
-| `majority_vote` | 0.9 | 0.865 | 0.0 | 38.0 | .0 |
-| `4_advocate_panel` | 1.0 | 1.0 | 0.0 | 82.0 | .0 |
+| `single_judge` | 0.7 | 0.605 | 0.5 | 14.0 | $2.0 |
+| `majority_vote` | 0.9 | 0.865 | 0.0 | 38.0 | $6.0 |
+| `4_advocate_panel` | 1.0 | 1.0 | 0.0 | 82.0 | $18.0 |
 
 ---
 
