@@ -1,4 +1,4 @@
-# RAG-Tribunal
+﻿# RAG-Tribunal
 
 Standalone, model-agnostic **AI governance control plane** for enterprise RAG systems — combining security guardrails, access-scoped caching, policy-as-code enforcement, adversarial tribunal verification, and tamper-evident audit replay behind a single gateway.
 
@@ -17,9 +17,45 @@ Standalone, model-agnostic **AI governance control plane** for enterprise RAG sy
 
 ```mermaid
 flowchart LR
-    A[Client / Agent Request] --> B[Attack Shield & AgentCard Gate]
-    B --> C[Policy-as-Code Lattice<br/>ALLOW < MASK < ESCALATE < DENY]
-    C -->|Gray Area / High Risk| D[4-Advocate Parallel Tribunal<br/>Blind R1 + Cited R2]
-    D --> E[Order-Swapped Presiding Judge]
-    E -->|Fail-Safe / Budget Cap| F[ESCALATE_TO_HUMAN_COUNSEL]
-    C & E & F --> G[SHA-256 Audit Ledger<br/>Docket Replay & Factsheet]
+    A["Client or Agent Request"] --> B["Attack Shield & AgentCard Gate"]
+    B --> C["Policy-as-Code Lattice (ALLOW to DENY)"]
+    C -->|"Gray Area / High Risk"| D["4-Advocate Parallel Tribunal (Blind R1 + Cited R2)"]
+    D --> E["Order-Swapped Presiding Judge"]
+    E -->|"Fail-Safe / Budget Cap"| F["ESCALATE_TO_HUMAN_COUNSEL"]
+    C --> G["SHA-256 Audit Ledger & Docket Replay"]
+    E --> G
+    F --> G
+```
+
+---
+
+## Offline 3-Way Ablation Baseline
+
+> *Note: Metrics below are produced by the deterministic offline CI regression simulation in `benchmarks/golden_suite.py` (not live LLM API calls).*
+
+| Mode | Accuracy | Cohen's Kappa | FP Block Rate | Avg Latency (ms) | Est. $/1k Verdicts |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| `single_judge` | 0.7 | 0.605 | 0.5 | 14.0 | .0 |
+| `majority_vote` | 0.9 | 0.865 | 0.0 | 38.0 | .0 |
+| `4_advocate_panel` | 1.0 | 1.0 | 0.0 | 82.0 | .0 |
+
+---
+
+## Quickstart
+
+```bash
+git clone https://github.com/NS-Vandana/RAG-Tribunal.git
+cd RAG-Tribunal
+
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -e ".[dev]"
+python -m pytest -q
+python benchmarks/golden_suite.py
+```
+
+---
+
+## License
+
+MIT License — see [LICENSE](LICENSE) for details.
