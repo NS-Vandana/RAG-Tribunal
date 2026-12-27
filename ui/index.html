@@ -1,0 +1,438 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAG-Tribunal v2.0.0 — Judicial Docket</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #111110;
+      --paper: #161513;
+      --ink: #F2EFE9;
+      --ink-dim: #A69F92;
+      --rule: rgba(242, 239, 233, 0.14);
+      --rule-strong: rgba(242, 239, 233, 0.34);
+      --brass: #C29B52;
+      --brass-soft: rgba(194, 155, 82, 0.14);
+      --sage: #6E9E7A;
+      --sage-soft: rgba(110, 158, 122, 0.14);
+      --oxblood: #C85A60;
+      --oxblood-soft: rgba(200, 90, 96, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "IBM Plex Sans", -apple-system, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .serif { font-family: "Newsreader", Georgia, serif; }
+    .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+
+    /* Broadsheet Masthead — NO rounded box, NO blur */
+    .masthead {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 28px 18px;
+      border-bottom: 3px double var(--rule-strong);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .mast-kicker {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 4px;
+    }
+    .mast-title {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+    .mast-meta {
+      text-align: right;
+      font-size: 11.5px;
+      color: var(--ink-dim);
+      line-height: 1.65;
+    }
+
+    /* Animated top rule */
+    .rule-progress {
+      max-width: 1120px;
+      margin: 0 auto;
+      height: 1px;
+      background: var(--brass);
+      transform-origin: left;
+      animation: drawRule 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes drawRule {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 28px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    /* Staggered reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      animation: settleIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .d1 { animation-delay: 0.08s; }
+    .d2 { animation-delay: 0.18s; }
+    .d3 { animation-delay: 0.28s; }
+    .d4 { animation-delay: 0.38s; }
+    @keyframes settleIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Verdict Strip — Editorial Columns, 0px corners */
+    .verdict-strip {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      border-bottom: 1px solid var(--rule-strong);
+      padding-bottom: 22px;
+      gap: 28px;
+    }
+    .v-col { border-left: 1px solid var(--rule); padding-left: 20px; }
+    .v-col:first-child { border-left: none; padding-left: 0; }
+    .v-label {
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      margin-bottom: 6px;
+    }
+    .v-value {
+      font-size: 30px;
+      font-weight: 600;
+      line-height: 1.1;
+    }
+    .v-sub { font-size: 12px; color: var(--ink-dim); margin-top: 6px; }
+    @media (max-width: 760px) {
+      .verdict-strip { grid-template-columns: 1fr; }
+      .v-col { border-left: none; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 16px; }
+      .v-col:first-child { border-top: none; padding-top: 0; }
+    }
+
+    /* Section Header */
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--rule-strong);
+      padding-bottom: 8px;
+      margin-bottom: 18px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .sec-title {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .sec-sub { font-size: 11.5px; color: var(--ink-dim); }
+
+    /* Judicial Stamp (replaces rounded pills) */
+    .stamp {
+      display: inline-block;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border: 1px solid currentColor;
+      border-radius: 0px;
+    }
+    .stamp-sage { color: var(--sage); background: var(--sage-soft); }
+    .stamp-brass { color: var(--brass); background: var(--brass-soft); }
+    .stamp-oxblood { color: var(--oxblood); background: var(--oxblood-soft); }
+
+    /* 4-Advocate Briefs — Open Ledger List (NO 4 boxed cards) */
+    .briefs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 40px;
+    }
+    .brief {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--rule);
+      transition: background 180ms ease, padding-left 180ms ease;
+    }
+    .brief:hover {
+      background: linear-gradient(90deg, rgba(194,155,82,0.06), transparent);
+      padding-left: 8px;
+    }
+    .brief-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; }
+    .brief-role { font-size: 16px; font-weight: 600; }
+    .brief-text { font-size: 13px; color: var(--ink-dim); line-height: 1.55; }
+    .brief-cite { margin-top: 8px; font-size: 11px; color: var(--brass); letter-spacing: 0.03em; }
+    @media (max-width: 760px) { .briefs { grid-template-columns: 1fr; } }
+
+    /* Exhibit Blockquote — Classic Citation Margin */
+    .exhibit {
+      background: var(--paper);
+      border-left: 3px solid var(--brass);
+      padding: 20px 24px;
+    }
+    .exhibit-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .exhibit-quote {
+      font-size: 19px;
+      font-style: italic;
+      color: var(--ink);
+      line-height: 1.5;
+      max-width: 78ch;
+    }
+    .exhibit-meta {
+      margin-top: 14px;
+      font-size: 11.5px;
+      color: var(--ink-dim);
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    /* Tables — Hairline Ledger */
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 12px 10px; text-align: left; border-bottom: 1px solid var(--rule); }
+    th {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ink-dim);
+      border-bottom: 1px solid var(--rule-strong);
+      font-weight: 500;
+    }
+    tbody tr { transition: background 150ms ease; }
+    tbody tr:hover { background: rgba(242, 239, 233, 0.03); }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .row-best td { color: var(--ink); font-weight: 500; }
+
+    .hash-btn {
+      background: transparent;
+      border: 1px solid var(--rule-strong);
+      color: var(--brass);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 0;
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+    .hash-btn:hover { background: var(--brass-soft); border-color: var(--brass); }
+    .hash-btn.copied { color: var(--sage); border-color: var(--sage); background: var(--sage-soft); }
+  </style>
+</head>
+<body>
+
+  <header class="masthead">
+    <div>
+      <div class="mast-kicker mono">Case Docket No. 2026-RT-0200 · AI Governance Control Plane</div>
+      <h1 class="mast-title serif">RAG-Tribunal</h1>
+    </div>
+    <div class="mast-meta mono">
+      POLICY: corporate_baseline.yaml<br/>
+      RETENTION: EU AI Act (6-Month Log)<br/>
+      INTEGRITY: SHA-256 Chain Verified
+    </div>
+  </header>
+  <div class="rule-progress"></div>
+
+  <main>
+    <!-- Top Verdict Strip -->
+    <section class="verdict-strip reveal d1">
+      <div class="v-col">
+        <div class="v-label mono">Final Lattice Ruling</div>
+        <div class="v-value serif" style="color: var(--sage);">ALLOW</div>
+        <div class="v-sub mono">ALLOW &lt; MASK &lt; ESCALATE &lt; DENY</div>
+      </div>
+      <div class="v-col">
+        <div class="v-label mono">4-Advocate Panel Baseline</div>
+        <div class="v-value serif">1.00 <span style="font-size:14px; color:var(--ink-dim); font-weight:400;">acc.</span></div>
+        <div class="v-sub">Cohen's Kappa 1.0 · Offline CI Suite</div>
+      </div>
+      <div class="v-col">
+        <div class="v-label mono">Audit Ledger Chain</div>
+        <div class="v-value serif" style="color: var(--brass);">Intact</div>
+        <div class="v-sub mono">prev 8f3a…c91d → 0 Tamper</div>
+      </div>
+    </section>
+
+    <!-- 4-Advocate Briefs -->
+    <section class="reveal d2">
+      <div class="sec-head">
+        <h2 class="sec-title serif">I. Counsel Briefs &amp; Cross-Examination</h2>
+        <span class="sec-sub mono">Blind R1 + Cited R2 · Order-Swapped Judge</span>
+      </div>
+      <div class="briefs">
+        <div class="brief">
+          <div class="brief-top">
+            <span class="brief-role serif">Statutory Counsel</span>
+            <span class="stamp stamp-sage">Upheld</span>
+          </div>
+          <p class="brief-text">Request stays within approved retention and logging boundaries. No unredacted PII leaves tenant scope.</p>
+          <div class="brief-cite mono">Exhibit: eu_ai_act_logging.yaml · §12.4</div>
+        </div>
+        <div class="brief">
+          <div class="brief-top">
+            <span class="brief-role serif">Corporate Counsel</span>
+            <span class="stamp stamp-sage">Upheld</span>
+          </div>
+          <p class="brief-text">AgentCard capability claims match the requested read-only retrieval tier. Policy lattice permits pass-through.</p>
+          <div class="brief-cite mono">Exhibit: corporate_baseline.yaml · CB-03</div>
+        </div>
+        <div class="brief">
+          <div class="brief-top">
+            <span class="brief-role serif">Risk &amp; Privacy Prosecutor</span>
+            <span class="stamp stamp-brass">Flagged</span>
+          </div>
+          <p class="brief-text">Supersession metadata detected: older v1.4 clause must be suppressed to prevent stale citation drift.</p>
+          <div class="brief-cite mono">Exhibit: uae_pdpl_starter.yaml · RP-09</div>
+        </div>
+        <div class="brief">
+          <div class="brief-top">
+            <span class="brief-role serif">Business Enablement Defender</span>
+            <span class="stamp stamp-sage">Allow</span>
+          </div>
+          <p class="brief-text">Latest v2.1 document span directly supports the generated answer with zero false-positive friction.</p>
+          <div class="brief-cite mono">Exhibit: evidence_verifier.py · Grounded</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exhibit Blockquote -->
+    <section class="reveal d3">
+      <div class="sec-head">
+        <h2 class="sec-title serif">II. Primary Evidence Exhibit</h2>
+        <span class="sec-sub mono">policy_2026.pdf · v2.1 · p.14</span>
+      </div>
+      <div class="exhibit">
+        <div class="exhibit-head">
+          <span class="mono" style="font-size:11px; color:var(--brass);">EX. A — CLAIM-TO-EVIDENCE SPAN</span>
+          <span class="stamp stamp-sage">Verified</span>
+        </div>
+        <p class="exhibit-quote serif">“Automated governance dockets must preserve deterministic hash chains and support replay verification for a minimum 6-month retention window.”</p>
+        <div class="exhibit-meta mono">
+          <span>RBAC: PERMITTED</span>
+          <span style="color:var(--brass);">SUPERSEDES: v1.4</span>
+          <span>SHA-256: 9b4e17…a20c</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ablation & Docket -->
+    <section class="reveal d4">
+      <div class="sec-head">
+        <h2 class="sec-title serif">III. Offline 3-Way Ablation Ledger</h2>
+        <span class="sec-sub mono">benchmarks/golden_suite.py (deterministic mock)</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Panel Mode</th>
+            <th class="num">Accuracy</th>
+            <th class="num">Cohen's κ</th>
+            <th class="num">FP Block</th>
+            <th class="num">Avg ms</th>
+            <th class="num">Est. $/1k</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">single_judge</td>
+            <td class="num mono">0.7</td>
+            <td class="num mono">0.605</td>
+            <td class="num mono">0.5</td>
+            <td class="num mono">14.0</td>
+            <td class="num mono">$2.0</td>
+          </tr>
+          <tr>
+            <td class="mono">majority_vote</td>
+            <td class="num mono">0.9</td>
+            <td class="num mono">0.865</td>
+            <td class="num mono">0.0</td>
+            <td class="num mono">38.0</td>
+            <td class="num mono">$6.0</td>
+          </tr>
+          <tr class="row-best">
+            <td class="mono">4_advocate_panel</td>
+            <td class="num mono" style="color:var(--sage);">1.0</td>
+            <td class="num mono" style="color:var(--sage);">1.0</td>
+            <td class="num mono">0.0</td>
+            <td class="num mono">82.0</td>
+            <td class="num mono">$18.0</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="reveal d4">
+      <div class="sec-head">
+        <h2 class="sec-title serif">IV. Replayable Docket Log</h2>
+        <span class="sec-sub mono">Click a docket hash to copy</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Docket Hash</th>
+            <th>Stage</th>
+            <th class="num">Latency</th>
+            <th>Ruling</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><button class="hash-btn mono" onclick="copyHash(this, '9b4e17c2f10a84a20c')">9b4e17…a20c</button></td>
+            <td>4-Advocate Tribunal &amp; Judge</td>
+            <td class="num mono">82 ms</td>
+            <td><span class="stamp stamp-sage">Allow · Verified</span></td>
+          </tr>
+          <tr>
+            <td><button class="hash-btn mono" onclick="copyHash(this, '8f3a9d1e04b7c91d')">8f3a…c91d</button></td>
+            <td>Policy Lattice &amp; Supersession</td>
+            <td class="num mono">142 ms</td>
+            <td><span class="stamp stamp-brass">Abstained · Low Evidence</span></td>
+          </tr>
+          <tr>
+            <td><button class="hash-btn mono" onclick="copyHash(this, '4c21a8b093e1f712')">4c21…f712</button></td>
+            <td>Attack Shield &amp; RBAC Gate</td>
+            <td class="num mono">11 ms</td>
+            <td><span class="stamp stamp-oxblood">Deny · PII / RBAC</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    function copyHash(btn, value) {
+      navigator.clipboard?.writeText(value);
+      const orig = btn.textContent;
+      btn.textContent = 'COPIED';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = orig;
+        btn.classList.remove('copied');
+      }, 1300);
+    }
+  </script>
+</body>
+</html>
