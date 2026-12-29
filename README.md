@@ -59,3 +59,11 @@ python benchmarks/golden_suite.py
 ## License
 
 MIT License — see [LICENSE](LICENSE) for details.
+
+## Production Deployment Notes
+When exposing RAG-Tribunal beyond a local sidecar:
+- **Inbound PII Boundary:** Call pply_inbound_pii_boundary() before shield and LLM adapters; log only PIIAuditRecord (	oken_count, categories, input_sha256) and gate detokenize(..., allow_reveal=True) by server-side role (LLM02:2026).
+- **Prompt Injection Defense:** Treat all retrieved chunks and tool outputs as untrusted data (LLM01:2026).
+- **Upstream SSRF Allowlisting:** Restrict outbound proxy URLs to an explicit provider allowlist and block internal/metadata IP ranges.
+- **API Auth & Rate Limiting:** Enforce server-side bearer token verification, CORS origin allowlists, and per-tenant rate/token limits (LLM06:2026).
+- **Telemetry Privacy:** Keep OpenTelemetry GenAI content capture disabled by default; emit only metadata (gen_ai.client.operation.duration, gen_ai.client.token.usage, gen_ai.evaluation.*). See docs/sample_otel_trace.json.

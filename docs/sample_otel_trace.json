@@ -1,0 +1,19 @@
+{
+  "service.name": "rag-tribunal-proxy",
+  "span": {
+    "name": "chat rag-tribunal.evaluate",
+    "attributes": {
+      "gen_ai.operation.name": "chat",
+      "gen_ai.provider.name": "openai_compatible",
+      "gen_ai.request.model": "gemini-flash",
+      "gen_ai.usage.input_tokens": 412,
+      "gen_ai.usage.output_tokens": 128,
+      "gen_ai.client.operation.duration": 0.418,
+      "gen_ai.client.token.usage": 540,
+      "gen_ai.evaluation.name": "tribunal_grounding",
+      "gen_ai.evaluation.score.value": 0.94,
+      "rag_tribunal.pii.token_count": 2,
+      "rag_tribunal.cache.hit": false
+    }
+  }
+}
